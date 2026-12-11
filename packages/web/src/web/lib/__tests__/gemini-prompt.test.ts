@@ -108,6 +108,12 @@ describe("prompt per l'analisi esterna", () => {
     expect(GEMINI_ANALYSIS_PROMPT).not.toContain('"nel tuo percorso..."');
   });
 
+  test("gestisce un estratto parziale senza inventare il resto", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("solo quelle compilate");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("estratto parziale");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("lavora solo sulle tappe presenti");
+  });
+
   test("la correzione resta ancorata alle dieci tappe", () => {
     expect(GEMINI_CORRECTION_PROMPT).toContain("tutte le 10 tappe");
     expect(GEMINI_CORRECTION_PROMPT).toContain("2 paragrafi brevi");

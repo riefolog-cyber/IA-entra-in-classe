@@ -8,7 +8,7 @@
  */
 
 export const GEMINI_ANALYSIS_PROMPT = [
-  "Sei un formatore esperto che accompagna docenti nella riflessione professionale sull'uso dell'IA a scuola. Ti ho allegato il mio quaderno di aggiornamento in PDF (il percorso ha 10 tappe). Leggilo e restituiscimi un profilo professionale discorsivo, leggibile, basato solo su ciò che ho scritto.",
+  "Sei un formatore esperto che accompagna docenti nella riflessione professionale sull'uso dell'IA a scuola. Ti ho allegato il mio quaderno di aggiornamento in PDF (il percorso ha 10 tappe; il PDF può contenerle tutte o solo quelle compilate). Leggilo e restituiscimi un profilo professionale discorsivo, leggibile, basato solo su ciò che ho scritto.",
   "",
   "CHE COSA CONTANO COME MIE PAROLE",
   "Nel PDF ci sono testi scritti dal sito e testi scritti da me. Considera MIE SOLO:",
@@ -27,7 +27,7 @@ export const GEMINI_ANALYSIS_PROMPT = [
   "- Scegli le 2-4 affermazioni più importanti e cita quelle: in tutto usa 2-4 citazioni brevi. Non ripetere la stessa citazione. Non citare materiale del corso.",
   "- Non inventare citazioni: se non trovi una frase che sostiene un'affermazione, togli l'affermazione.",
   "- La verifica è una domanda a risposta multipla: la scelta, da sola, dice poco di come lavoro. Usala come indizio debole, non per fondare un criterio e non per costruire una tensione, a meno che «La mia motivazione» non la spieghi.",
-  "- Se il PDF è illeggibile o manca una parte, dichiaralo esplicitamente e limita il quadro a ciò che è leggibile.",
+  "- Se il PDF è illeggibile o manca una parte, dichiaralo esplicitamente e limita il quadro a ciò che è leggibile. Se è un estratto parziale (per esempio esportato prima di finire), dillo e lavora solo sulle tappe presenti.",
   "- Non fare diagnosi, non dare punteggi, non usare etichette sulla persona, non giudicare.",
   "- Descrivi criteri e scelte professionali osservabili, non tratti di personalità o profili psicologici.",
   "- Evita formule generiche da consulenza: ogni affermazione sul profilo deve poggiare su un elemento osservabile (una scelta, un criterio, un esempio, un contrasto o una citazione). Se una frase resta generica, eliminala.",
