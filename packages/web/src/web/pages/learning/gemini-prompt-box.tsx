@@ -4,8 +4,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   GEMINI_ANALYSIS_PROMPT,
   GEMINI_CORRECTION_PROMPT,
-  GEMINI_OTHER_MODELS,
-  GEMINI_PRIVACY_NOTE,
   GEMINI_URL,
   buildGeminiStepPrompt,
 } from "../../lib/gemini-prompt";
@@ -173,13 +171,6 @@ export function GeminiPromptBox({
         <summary>Che cosa contiene il prompt</summary>
         <pre>{prompt}</pre>
       </details>
-
-      <details className="gemini-prompt-preview">
-        <summary>Se usi un altro modello</summary>
-        <p>{GEMINI_OTHER_MODELS}</p>
-      </details>
-
-      <p className="profile-footnote gemini-privacy">{GEMINI_PRIVACY_NOTE}</p>
 
       <ReadingLog scope={scope} notify={notify} />
       {failed ? (
