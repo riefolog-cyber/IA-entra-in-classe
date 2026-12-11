@@ -37,9 +37,9 @@ export const GEMINI_ANALYSIS_PROMPT = [
   "- Scrivi in italiano, in modo chiaro e asciutto.",
   "",
   "FORMATO DELLA RISPOSTA",
-  'Scrivi un profilo puro, in 2 paragrafi brevi, rivolto a me ("tu"). Totale: 160-240 parole.',
-  "- 1° paragrafo (4-6 frasi, 90-140 parole): come imposti il rapporto con l'IA nel tuo lavoro (progettazione, verifica, valutazione, regole), con poche citazioni brevi. Nomina solo gli ambiti documentati: non elencare quelli assenti.",
-  "- 2° paragrafo (3-5 frasi, 70-100 parole): ciò che emerge in modo più specifico dal tuo percorso (un criterio ricorrente, una tensione tra intenzione e scelta, un'attenzione concreta), sempre con poche citazioni brevi. Se non emerge una tensione reale, non inventarla: dillo con sobrietà e fermati a ciò che è documentato.",
+  'Scrivi un profilo puro, in 2 paragrafi brevi, rivolto a me ("tu"). Totale: 180-250 parole.',
+  "- 1° paragrafo (4-6 frasi, 100-140 parole): come imposti il rapporto con l'IA nel tuo lavoro (progettazione, verifica, valutazione, regole), con poche citazioni brevi. Nomina solo gli ambiti documentati: non elencare quelli assenti.",
+  "- 2° paragrafo (3-5 frasi, 80-110 parole): ciò che emerge in modo più specifico dal tuo percorso (un criterio ricorrente, una tensione tra intenzione e scelta, un'attenzione concreta), sempre con poche citazioni brevi. Se non emerge una tensione reale, non inventarla: dillo con sobrietà e fermati a ciò che è documentato.",
   "Non seguire l'ordine di questo elenco: organizza il profilo intorno a ciò che è più evidente nel quaderno.",
   'Non aprire con una formula fissa (per esempio "Nel tuo percorso..."): parti da un elemento concreto e diverso da quaderno a quaderno. Non chiudere con un avviso generico: l\'ultima frase deve nascere da un elemento specifico del quaderno.',
   "Nessun elenco, nessun titolo di sezione, nessun punteggio, nessuna conclusione generica o morale finale.",
@@ -47,11 +47,11 @@ export const GEMINI_ANALYSIS_PROMPT = [
 
 /** Precisazione da inviare dopo una lettura che non rappresenta il docente. */
 export const GEMINI_CORRECTION_PROMPT =
-  "Questa lettura non mi rappresenta in un punto: [spiega, per esempio «nella tappa 3 ho scelto quella risposta perché...»]. Rifai il profilo tenendo conto di questa precisazione, basandoti solo sul PDF e sulle mie parole (considera tutte le 10 tappe, senza interpretare quelle vuote). Mantieni ciò che era corretto, 2 paragrafi brevi (160-240 parole), rivolti a me, con 2-4 citazioni brevi.";
+  "Questa lettura non mi rappresenta in un punto: [spiega, per esempio «nella tappa 3 ho scelto quella risposta perché...»]. Rifai il profilo tenendo conto di questa precisazione, basandoti solo sul PDF e sulle mie parole (considera tutte le 10 tappe, senza interpretare quelle vuote). Mantieni ciò che era corretto, 2 paragrafi brevi (180-250 parole), rivolti a me, con 2-4 citazioni brevi.";
 
 /** Variante per chi vuole il risultato in JSON, da riusare altrove. */
 export const GEMINI_JSON_SUFFIX =
-  "Restituisci tutto in un unico oggetto JSON valido, senza testo fuori dal JSON, con i campi: profile (testo discorsivo in 2 paragrafi, 160-240 parole, rivolto al docente), evidence[{step,quote}], specificSignals[], tensions[].";
+  "Restituisci tutto in un unico oggetto JSON valido, senza testo fuori dal JSON, con i campi: profile (testo discorsivo in 2 paragrafi, 180-250 parole, rivolto al docente), evidence[{step,quote}], specificSignals[], tensions[].";
 
 /** Avviso da mostrare accanto al pulsante: caricare il PDF è un invio a terzi. */
 export const GEMINI_PRIVACY_NOTE =
