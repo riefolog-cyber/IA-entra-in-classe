@@ -1829,6 +1829,20 @@ body {
 }
 .feedback-actions {
   margin-top: 12px;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.feedback-actions .button.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: default;
+}
+.feedback-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #5b675c;
 }
 .feedback-privacy {
   margin-top: 8px;

@@ -57,6 +57,8 @@ export function useFeedback(notify: (message: string) => void) {
   /** Se il browser blocca la finestra, il link resta a portata di mano. */
   const [feedbackFallback, setFeedbackFallback] = useState("");
 
+  const feedbackUrl = prefilledFeedbackUrl(feedback);
+
   /**
    * Apre il modulo Google in una nuova scheda, con le risposte già compilate.
    * Prima il sito inviava con `fetch(..., { mode: "no-cors" })`: quella
@@ -82,6 +84,15 @@ export function useFeedback(notify: (message: string) => void) {
     notify("Questionario aperto in una nuova scheda: invialo da lì.");
   };
 
+  /** Click sul link: lascia aprire la scheda al browser, poi segna come aperto. */
+  const markFeedbackOpened = () => {
+    setFeedbackError("");
+    setFeedbackFallback("");
+    void robustSet(SENT_KEY, "1");
+    setFeedbackSent(true);
+    notify("Questionario aperto in una nuova scheda: invialo da lì.");
+  };
+
   const resetFeedback = () => {
     robustRemove(SENT_KEY);
     setFeedbackSent(false);
@@ -96,7 +107,9 @@ export function useFeedback(notify: (message: string) => void) {
     feedbackSent,
     feedbackError,
     feedbackFallback,
+    feedbackUrl,
     submitFeedback,
+    markFeedbackOpened,
     resetFeedback,
   };
 }

@@ -78,7 +78,8 @@ export function SummaryView(props: SummaryProps) {
     feedbackSent,
     feedbackError,
     feedbackFallback,
-    submitFeedback,
+    feedbackUrl,
+    markFeedbackOpened,
     resetFeedback,
   } = useFeedback(notify);
 
@@ -618,13 +619,26 @@ export function SummaryView(props: SummaryProps) {
             </label>
 
             <div className="hero-actions feedback-actions">
-              <button
-                className="button primary"
-                onClick={submitFeedback}
-                disabled={!feedback.u || !feedback.c}
+              <a
+                className={utton outline small + (!feedback.u || !feedback.c ? ' is-disabled' : '')}
+                href={feedback.u && feedback.c ? feedbackUrl : undefined}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-disabled={!feedback.u || !feedback.c}
+                tabIndex={!feedback.u || !feedback.c ? -1 : undefined}
+                onClick={(event) => {
+                  if (!feedback.u || !feedback.c) {
+                    event.preventDefault();
+                    return;
+                  }
+                  markFeedbackOpened();
+                }}
               >
                 Apri il questionario
-              </button>
+              </a>
+              {!feedback.u || !feedback.c ? (
+                <p className="feedback-hint">Seleziona le due valutazioni per aprire il questionario.</p>
+              ) : null}
             </div>
 
             {feedbackError && (
