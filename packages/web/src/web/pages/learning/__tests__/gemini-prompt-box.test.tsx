@@ -75,7 +75,7 @@ describe("prompt per Gemini", () => {
     });
   });
 
-  test("avvisa che caricare il PDF invia il nome in copertina", async () => {
+  test("mostra copertura e selettore ambito senza avviso privacy", async () => {
     const { act } = await import("react");
     const { createRoot } = await import("react-dom/client");
     const { GeminiPromptBox } = await import("../gemini-prompt-box");
@@ -88,9 +88,10 @@ describe("prompt per Gemini", () => {
       root.render(<GeminiPromptBox data={state} />);
     });
 
-    expect(container.textContent ?? "").toContain("nome in copertina");
     expect(container.textContent ?? "").toContain("1 tappa lavorata su 10");
     expect(container.textContent ?? "").toContain("ancora vuote");
+    expect(container.textContent ?? "").not.toContain("nome in copertina");
+    expect(container.textContent ?? "").not.toContain("Se usi un altro modello");
     expect(container.querySelector("select")).not.toBeNull();
 
     await act(async () => {

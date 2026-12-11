@@ -3352,10 +3352,6 @@ body.dark .topbar-export:hover:not(:disabled),
   line-height: 1.5;
   white-space: pre-wrap;
 }
-.gemini-privacy {
-  margin-top: 10px;
-  color: #7a6a3f;
-}
 body.dark .gemini-box,
 .dark .gemini-box {
   background: #17211d !important;
@@ -3371,10 +3367,6 @@ body.dark .gemini-prompt-preview pre,
   background: #0f1714 !important;
   border-color: #2b3d35 !important;
   color: #dfeae3 !important;
-}
-body.dark .gemini-privacy,
-.dark .gemini-privacy {
-  color: #e0cf9c !important;
 }
 
 /* Testo per i lettori di schermo: presente nell'albero di accessibilità,
