@@ -620,7 +620,7 @@ export function SummaryView(props: SummaryProps) {
 
             <div className="hero-actions feedback-actions">
               <a
-                className={utton outline small + (!feedback.u || !feedback.c ? ' is-disabled' : '')}
+                className={`button outline small${!feedback.u || !feedback.c ? " is-disabled" : ""}`}
                 href={feedback.u && feedback.c ? feedbackUrl : undefined}
                 target="_blank"
                 rel="noreferrer noopener"
@@ -637,7 +637,9 @@ export function SummaryView(props: SummaryProps) {
                 Apri il questionario
               </a>
               {!feedback.u || !feedback.c ? (
-                <p className="feedback-hint">Seleziona le due valutazioni per aprire il questionario.</p>
+                <p className="feedback-hint">
+                  Seleziona le due valutazioni per aprire il questionario.
+                </p>
               ) : null}
             </div>
 
