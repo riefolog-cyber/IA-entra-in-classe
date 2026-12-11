@@ -16,36 +16,39 @@ export const GEMINI_ANALYSIS_PROMPT = [
   "- la riga «Risposta scelta» della verifica;",
   "- la riga «Scelta personale» dello scenario;",
   "- la sezione «La mia motivazione»;",
-  "- l'indicazione «Tappa segnata come conclusa», che dice solo che l'ho conclusa.",
+  "- l'indicazione «Tappa segnata come conclusa», che dice solo che l'ho conclusa e non è prova di qualità o impegno.",
   "Tutto il resto è materiale del corso e non va attribuito a me: introduzione della tappa, «Una chiave di lettura», «In sintesi», la domanda della verifica, le opzioni, la «Risposta corretta», la spiegazione che la segue, lo scenario proposto e le sue prospettive.",
+  "Attenzione: «Risposta scelta» è la tua scelta; «Risposta corretta» è materiale del corso e non va usata per dedurre la tua posizione. Allo stesso modo, «Scelta personale» è tua; le prospettive dello scenario sono materiale del corso.",
   "",
   "REGOLE",
   "- Basati solo sul PDF allegato; non usare conoscenze esterne su di me né informazioni non presenti nel documento.",
   "- Considera tutte le 10 tappe: leggi anche quelle non compilate, ma non interpretarle. Un campo vuoto è un dato mancante, non un segnale psicologico.",
-  "- Ogni affermazione importante deve poggiare su una citazione letterale breve (max 12 parole), copiata dal testo (puoi accorciarla con [...], senza cambiare senso), con il numero della tappa.",
+  "- Le affermazioni più importanti devono poggiare su una citazione letterale breve (max 12 parole), copiata dal testo (puoi accorciarla con [...], senza cambiare senso), con il numero della tappa.",
+  "- Scegli le 2-4 affermazioni più importanti e cita quelle: in tutto usa 2-4 citazioni brevi. Non ripetere la stessa citazione. Non citare materiale del corso.",
   "- Non inventare citazioni: se non trovi una frase che sostiene un'affermazione, togli l'affermazione.",
   "- Se il PDF è illeggibile o manca una parte, dichiaralo esplicitamente e limita il quadro a ciò che è leggibile.",
   "- Non fare diagnosi, non dare punteggi, non usare etichette sulla persona, non giudicare.",
   "- Descrivi criteri e scelte professionali osservabili, non tratti di personalità o profili psicologici.",
-  '- Evita formule generiche da consulenza ("docente innovativo", "aperto ma prudente", "consapevole") se non sono sostenute da una scelta o frase concreta.',
+  "- Evita formule generiche da consulenza: ogni affermazione sul profilo deve poggiare su un elemento osservabile (una scelta, un criterio, un esempio, un contrasto o una citazione). Se una frase resta generica, eliminala.",
   "- Dai priorità a ciò che è specifico in questo quaderno: una scelta, una tensione, un esempio, un criterio ricorrente. Se le risposte sono brevi o comuni, resta sobrio e non amplificare.",
   "- Non fare confronti con altri docenti e non aggiungere consigli non richiesti.",
   "- Scrivi in italiano, in modo chiaro e asciutto.",
   "",
   "FORMATO DELLA RISPOSTA",
-  'Scrivi un profilo puro, in 2 paragrafi brevi, rivolto a me ("tu", "nel tuo percorso...").',
-  "- 1° paragrafo (4-6 frasi): come imposti il rapporto con l'IA nel tuo lavoro (progettazione, verifica, valutazione, regole), con poche citazioni brevi.",
-  "- 2° paragrafo (3-5 frasi): ciò che emerge in modo più specifico dal tuo percorso (un criterio ricorrente, una tensione tra intenzione e scelta, un'attenzione concreta), sempre con poche citazioni brevi. Se le risposte sono troppo scarse per distinguere un elemento specifico, dillo con sobrietà senza riempire.",
-  "Nessun elenco, nessun titolo di sezione, nessun punteggio, nessuna conclusione generica.",
+  'Scrivi un profilo puro, in 2 paragrafi brevi, rivolto a me ("tu", "nel tuo percorso..."). Totale: 160-240 parole.',
+  "- 1° paragrafo (4-6 frasi, 90-140 parole): come imposti il rapporto con l'IA nel tuo lavoro (progettazione, verifica, valutazione, regole), con poche citazioni brevi. Nomina solo gli ambiti documentati: non elencare quelli assenti.",
+  "- 2° paragrafo (3-5 frasi, 70-100 parole): ciò che emerge in modo più specifico dal tuo percorso (un criterio ricorrente, una tensione tra intenzione e scelta, un'attenzione concreta), sempre con poche citazioni brevi. Se non emerge una tensione reale, non inventarla: dillo con sobrietà e fermati a ciò che è documentato.",
+  "Non seguire l'ordine di questo elenco: organizza il profilo intorno a ciò che è più evidente nel quaderno.",
+  "Nessun elenco, nessun titolo di sezione, nessun punteggio, nessuna conclusione generica o morale finale.",
 ].join("\n");
 
 /** Precisazione da inviare dopo una lettura che non rappresenta il docente. */
 export const GEMINI_CORRECTION_PROMPT =
-  "Questa lettura non mi rappresenta in un punto: [spiega, per esempio «nella tappa 3 ho scelto quella risposta perché...»]. Rifai il profilo tenendo conto di questa precisazione, basandoti solo sul PDF e sulle mie parole (considera tutte le 10 tappe, senza interpretare quelle vuote). Mantieni 2 paragrafi brevi, rivolti a me, con poche citazioni brevi.";
+  "Questa lettura non mi rappresenta in un punto: [spiega, per esempio «nella tappa 3 ho scelto quella risposta perché...»]. Rifai il profilo tenendo conto di questa precisazione, basandoti solo sul PDF e sulle mie parole (considera tutte le 10 tappe, senza interpretare quelle vuote). Mantieni ciò che era corretto, 2 paragrafi brevi (160-240 parole), rivolti a me, con 2-4 citazioni brevi.";
 
 /** Variante per chi vuole il risultato in JSON, da riusare altrove. */
 export const GEMINI_JSON_SUFFIX =
-  "Restituisci tutto in un unico oggetto JSON valido, senza testo fuori dal JSON, con i campi: profile (testo discorsivo in 2 paragrafi, rivolto al docente), evidence[{step,quote}], specificSignals[], tensions[].";
+  "Restituisci tutto in un unico oggetto JSON valido, senza testo fuori dal JSON, con i campi: profile (testo discorsivo in 2 paragrafi, 160-240 parole, rivolto al docente), evidence[{step,quote}], specificSignals[], tensions[].";
 
 /** Avviso da mostrare accanto al pulsante: caricare il PDF è un invio a terzi. */
 export const GEMINI_PRIVACY_NOTE =
@@ -71,11 +74,12 @@ export function buildGeminiStepPrompt(stepNumber: number, title: string): string
     "",
     "CHE COSA CONTANO COME MIE PAROLE",
     "Considera MIE SOLO le risposte che compaiono sotto le domande di riflessione, la riga «Risposta scelta», la riga «Scelta personale» e la sezione «La mia motivazione». Tutto il resto è materiale del corso (introduzione, «Una chiave di lettura», «In sintesi», domanda della verifica, opzioni, «Risposta corretta», spiegazione, scenario proposto e prospettive) e non va attribuito a me.",
+    "Attenzione: «Risposta scelta» è la tua scelta; «Risposta corretta» è materiale del corso. «Scelta personale» è tua; le prospettive dello scenario sono materiale del corso.",
     "",
     "REGOLE",
     "- Basati solo sul PDF allegato; non usare conoscenze esterne su di me né informazioni non presenti nel documento.",
     "- Leggi solo questa tappa (una sola tappa): non inventare collegamenti con le altre che non puoi vedere.",
-    "- Ogni affermazione deve poggiare su una citazione letterale breve (max 12 parole), copiata dal testo (puoi accorciarla con [...], senza cambiare senso).",
+    "- Ogni affermazione deve poggiare su una citazione letterale breve (max 12 parole), copiata dal testo (puoi accorciarla con [...], senza cambiare senso). Usa 1-3 citazioni in tutto e non ripeterle.",
     "- Non inventare citazioni: se non trovi la frase, togli l'affermazione.",
     "- Se il PDF è illeggibile o manca una parte, dichiaralo esplicitamente e limita il quadro a ciò che è leggibile.",
     "- Non fare diagnosi, non dare punteggi, non etichettare la persona, non giudicare.",
@@ -84,6 +88,6 @@ export function buildGeminiStepPrompt(stepNumber: number, title: string): string
     "- Scrivi in italiano, in modo chiaro e asciutto.",
     "",
     "FORMATO DELLA RISPOSTA",
-    "Scrivi 1-2 paragrafi brevi, rivolti a me, come profilo discorsivo di questa sola tappa (nessun elenco, nessun punteggio). Fai emergere il criterio o la scelta più specifica, con poche citazioni brevi. Se il materiale è scarso, dillo con sobrietà.",
+    "Scrivi 1-2 paragrafi brevi (80-150 parole), rivolti a me, come profilo discorsivo di questa sola tappa (nessun elenco, nessun punteggio). Fai emergere il criterio o la scelta più specifica, con poche citazioni brevi. Se il materiale è scarso, dillo con sobrietà.",
   ].join("\n");
 }

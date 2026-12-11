@@ -31,6 +31,12 @@ describe("prompt per l'analisi esterna", () => {
     expect(GEMINI_ANALYSIS_PROMPT).toContain("La mia motivazione");
   });
 
+  test("non confonde la scelta con la risposta corretta", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("«Risposta scelta» è la tua scelta");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("non va usata per dedurre la tua posizione");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("«Scelta personale» è tua");
+  });
+
   test("usa le etichette che il PDF contiene davvero", () => {
     // Le etichette sono quelle stampate da export-pdf.ts: se cambiano lì, il
     // prompt deve cambiare qui, altrimenti il modello non trova le risposte.
@@ -53,15 +59,35 @@ describe("prompt per l'analisi esterna", () => {
     expect(GEMINI_ANALYSIS_PROMPT).toContain("Nessun elenco");
   });
 
-  test("riduce il rischio di profili generici tutti uguali", () => {
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("Evita formule generiche");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("ciò che è specifico");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("non amplificare");
+  test("limita e non ripete le citazioni", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("2-4 citazioni");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non ripetere la stessa citazione");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non citare materiale del corso");
+  });
+
+  test("fissa un budget di lunghezza stabile", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("160-240 parole");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("90-140 parole");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("70-100 parole");
+  });
+
+  test("gestisce l'assenza di tensione senza inventarla", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Se non emerge una tensione reale, non inventarla");
+  });
+
+  test("evita l'effetto checklist", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non seguire l'ordine di questo elenco");
+  });
+
+  test("sostituisce la blacklist con una regola positiva", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("ogni affermazione sul profilo deve poggiare");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("elemento osservabile");
   });
 
   test("la correzione resta ancorata alle dieci tappe", () => {
     expect(GEMINI_CORRECTION_PROMPT).toContain("tutte le 10 tappe");
     expect(GEMINI_CORRECTION_PROMPT).toContain("2 paragrafi brevi");
+    expect(GEMINI_CORRECTION_PROMPT).toContain("Mantieni ciò che era corretto");
   });
 
   test("la variante JSON elenca i campi del quadro", () => {
