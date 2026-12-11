@@ -237,7 +237,7 @@ test("il questionario si apre precompilato in una nuova scheda", async ({ page, 
   await scales.nth(1).getByRole("button", { name: "5" }).click();
 
   const popupPromise = context.waitForEvent("page");
-  await page.getByRole("button", { name: /Apri il questionario/ }).click();
+  await page.getByRole("link", { name: /Apri il questionario/ }).click();
   const popup = await popupPromise;
 
   await expect(popup).toHaveURL(/docs\.google\.com\/forms\/.+\/viewform/);
