@@ -73,10 +73,8 @@ export function PrivacyView({ go }: { go: Go }) {
         </div>
         <h2>Che cosa esce dal sito.</h2>
         <p>
-          Il questionario di gradimento è anonimo e viene inviato a un modulo Google esterno: il
-          servizio può registrare dati tecnici come l’indirizzo IP. Il campo libero non deve
-          contenere dati personali. I video di approfondimento sono ospitati su YouTube e si aprono
-          solo se li scegli.
+          Il questionario di gradimento è anonimo e viene inviato a un modulo Google esterno. I
+          video di approfondimento sono ospitati su YouTube e si aprono solo se li scegli.
         </p>
         <p>
           Il sito non usa cookie di profilazione, non include sistemi di analytics e non profila i

@@ -639,9 +639,7 @@ export function SummaryView(props: SummaryProps) {
             )}
 
             <p className="feedback-privacy">
-              Il feedback è anonimo e viene inviato a un modulo Google esterno: il servizio può
-              registrare dati tecnici come l’indirizzo IP. Non inserire dati personali nel campo
-              libero.
+              Il feedback è anonimo e viene inviato a un modulo Google esterno.
             </p>
           </div>
         </div>
