@@ -66,9 +66,9 @@ describe("prompt per l'analisi esterna", () => {
   });
 
   test("fissa un budget di lunghezza stabile", () => {
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("180-250 parole");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("100-140 parole");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("80-110 parole");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("180-240 parole, massimo 240");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("1° paragrafo (4-6 frasi)");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("2° paragrafo (3-5 frasi)");
   });
 
   test("gestisce l'assenza di tensione senza inventarla", () => {
