@@ -14,9 +14,9 @@ import {
 
 describe("prompt per l'analisi esterna", () => {
   test("chiede di considerare tutte e dieci le tappe", () => {
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("ha 10 tappe");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("tappa 1 … tappa 10");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("non ancora lavorata");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("10 tappe");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("tutte le 10 tappe");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("non interpretarle");
   });
 
   test("pretende citazioni letterali e vieta di inventarle", () => {
@@ -32,7 +32,7 @@ describe("prompt per l'analisi esterna", () => {
   });
 
   test("usa le etichette che il PDF contiene davvero", () => {
-    // Le etichette sono quelle stampate da export-pdf.ts: se cambiano là, il
+    // Le etichette sono quelle stampate da export-pdf.ts: se cambiano lì, il
     // prompt deve cambiare qui, altrimenti il modello non trova le risposte.
     expect(GEMINI_ANALYSIS_PROMPT).toContain("Risposta scelta");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("Scelta personale");
@@ -46,20 +46,28 @@ describe("prompt per l'analisi esterna", () => {
     expect(GEMINI_ANALYSIS_PROMPT).toContain("campo vuoto è un dato mancante");
   });
 
-  test("chiede tutte le sezioni del quadro", () => {
-    for (let section = 1; section <= 11; section += 1) {
-      expect(GEMINI_ANALYSIS_PROMPT).toContain(`\n${section}. `);
-    }
+  test("chiede un profilo discorsivo puro, rivolto al docente", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("profilo puro");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("2 paragrafi brevi");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("rivolto a me");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Nessun elenco");
+  });
+
+  test("riduce il rischio di profili generici tutti uguali", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Evita formule generiche");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("ciò che è specifico");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("non amplificare");
   });
 
   test("la correzione resta ancorata alle dieci tappe", () => {
-    expect(GEMINI_CORRECTION_PROMPT).toContain("tutte e dieci le tappe");
+    expect(GEMINI_CORRECTION_PROMPT).toContain("tutte le 10 tappe");
+    expect(GEMINI_CORRECTION_PROMPT).toContain("2 paragrafi brevi");
   });
 
   test("la variante JSON elenca i campi del quadro", () => {
-    expect(GEMINI_JSON_SUFFIX).toContain("nextSteps");
-    expect(GEMINI_JSON_SUFFIX).toContain("confidence");
+    expect(GEMINI_JSON_SUFFIX).toContain("profile");
     expect(GEMINI_JSON_SUFFIX).toContain("evidence");
+    expect(GEMINI_JSON_SUFFIX).toContain("specificSignals");
   });
 
   test("l'avviso privacy nomina il nome in copertina", () => {
