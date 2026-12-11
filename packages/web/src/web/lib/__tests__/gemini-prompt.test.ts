@@ -84,6 +84,30 @@ describe("prompt per l'analisi esterna", () => {
     expect(GEMINI_ANALYSIS_PROMPT).toContain("elemento osservabile");
   });
 
+  test("non cita come parole del docente le opzioni scelte", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("L'opzione che ho scelto resta una frase del corso");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("non citarla come se l'avessi scritta io");
+  });
+
+  test("tratta la verifica come indizio debole", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("La verifica è una domanda a risposta multipla");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("indizio debole");
+  });
+
+  test("ammette una tensione solo tra testi del docente", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain(
+      "Una tensione va mostrata solo tra cose che ho scritto io",
+    );
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("non tra una risposta della verifica e uno scenario");
+  });
+
+  test("vieta aperture e chiusure fisse", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non aprire con una formula fissa");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non chiudere con un avviso generico");
+    // L'esempio della formula vietata non deve restare nel formato, o il modello lo copia.
+    expect(GEMINI_ANALYSIS_PROMPT).not.toContain('"nel tuo percorso..."');
+  });
+
   test("la correzione resta ancorata alle dieci tappe", () => {
     expect(GEMINI_CORRECTION_PROMPT).toContain("tutte le 10 tappe");
     expect(GEMINI_CORRECTION_PROMPT).toContain("2 paragrafi brevi");
