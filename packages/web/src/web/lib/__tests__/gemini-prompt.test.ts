@@ -52,23 +52,52 @@ describe("prompt per l'analisi esterna", () => {
     expect(GEMINI_ANALYSIS_PROMPT).toContain("campo vuoto è un dato mancante");
   });
 
-  test("chiede un profilo discorsivo puro, rivolto al docente", () => {
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("profilo puro");
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("2 paragrafi brevi");
+  test("chiede un profilo in due paragrafi e una nota finale", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("profilo in 3 parti");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("due paragrafi e una nota finale");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("rivolto a me");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("Nessun elenco");
   });
 
+  test("la nota finale è originale e non è una conclusione", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("potrebbe nascere solo da questo quaderno");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain(
+      "Se la stessa nota potrebbe essere scritta per un altro docente",
+    );
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non riassumere il profilo");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("Non aggiungere citazioni");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("senza titolo");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("dettaglio scritto da te");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain(
+      "Non usare un'opzione selezionata (verifica o scenario) come dettaglio",
+    );
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("né costruire un contrasto tra quell'opzione");
+  });
+
   test("limita e non ripete le citazioni", () => {
     expect(GEMINI_ANALYSIS_PROMPT).toContain("2-4 citazioni");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("distribuite tra i due paragrafi");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("Non ripetere la stessa citazione");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("Non citare materiale del corso");
   });
 
   test("fissa un budget di lunghezza stabile", () => {
-    expect(GEMINI_ANALYSIS_PROMPT).toContain("180-240 parole, massimo 240");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("260-320 parole, massimo 320");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("1° paragrafo (4-6 frasi)");
     expect(GEMINI_ANALYSIS_PROMPT).toContain("2° paragrafo (3-5 frasi)");
+    expect(GEMINI_ANALYSIS_PROMPT).toContain(
+      "Nota finale (2-3 frasi, max 70 parole, senza titolo)",
+    );
+  });
+
+  test("vieta previsioni e giudizi sul docente", () => {
+    expect(GEMINI_ANALYSIS_PROMPT).toContain(
+      "Non definirmi bravo, preparato, resistente o inadeguato",
+    );
+    expect(GEMINI_ANALYSIS_PROMPT).toContain(
+      "Non formulare previsioni su come insegnerai in futuro",
+    );
+    expect(GEMINI_ANALYSIS_PROMPT).toContain("«[Nessuna risposta]» non è una risposta");
   });
 
   test("gestisce l'assenza di tensione senza inventarla", () => {
@@ -116,7 +145,9 @@ describe("prompt per l'analisi esterna", () => {
 
   test("la correzione resta ancorata alle dieci tappe", () => {
     expect(GEMINI_CORRECTION_PROMPT).toContain("tutte le 10 tappe");
-    expect(GEMINI_CORRECTION_PROMPT).toContain("2 paragrafi brevi");
+    expect(GEMINI_CORRECTION_PROMPT).toContain("3 parti");
+    expect(GEMINI_CORRECTION_PROMPT).toContain("260-320 parole");
+    expect(GEMINI_CORRECTION_PROMPT).toContain("2-4 citazioni");
     expect(GEMINI_CORRECTION_PROMPT).toContain("Mantieni ciò che era corretto");
   });
 
